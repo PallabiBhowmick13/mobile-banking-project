@@ -1,0 +1,1 @@
+{"name":"appium-extensions","version":"1.0.0","dependencies":{"@appium/logger":"^2.0.9","@appium/support":"^7.2.5"}}

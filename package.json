@@ -1,0 +1,26 @@
+{
+  "name": "mobile-banking-project-knsesa",
+  "version": "1.0.0",
+  "description": "**Suggested Time:** 90 – 120 Minutes",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "appium": "^3.5.2"
+  },
+  "devDependencies": {
+    "@appium/execute-driver-plugin": "^6.0.6",
+    "@appium/images-plugin": "^4.2.7",
+    "appium-uiautomator2-driver": "^8.0.0",
+    "appium-xcuitest-driver": "^11.15.0"
+  }
+}

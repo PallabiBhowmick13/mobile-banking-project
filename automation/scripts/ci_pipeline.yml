@@ -1,0 +1,63 @@
+# Placeholder CI workflow — shows intended stages/structure for review.
+# Not wired into a real Android emulator runner in this exercise; in a
+# production setup this would run on a self-hosted/GitHub-hosted macOS or
+# Linux runner with KVM-backed emulator support (or against a device farm
+# like Firebase Test Lab / BrowserStack App Automate instead of a local
+# emulator step, which tends to be the more reliable CI choice for Flutter).
+
+name: mobile-smoke
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      TEST_PIN: ${{ secrets.TEST_PIN }}
+      EXPECTED_FIRST_ACCOUNT_NAME: ${{ secrets.EXPECTED_FIRST_ACCOUNT_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.x"
+          channel: stable
+
+      - name: Install Flutter deps
+        run: flutter pub get
+
+      - name: Static analysis (lints over the app + Semantics changes)
+        run: flutter analyze
+
+      - name: Build debug APK
+        run: ./automation/scripts/build_app.sh
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test deps
+        run: pip install -r automation/requirements.txt
+
+      # In a real pipeline this step would target a managed device farm
+      # (Firebase Test Lab / BrowserStack App Automate) rather than spinning
+      # up a local emulator on the runner, since Android emulators on
+      # GitHub-hosted Linux runners need nested virtualization that isn't
+      # reliably available. Left as a placeholder, per task scope.
+      - name: Run smoke suite
+        run: |
+          echo "Placeholder: start device-farm session, then:"
+          echo "python -m pytest automation/tests/ -v --junitxml=report.xml"
+
+      - name: Publish test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-report
+          path: report.xml
